@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Tienda Wompi Sandbox</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f7f7f7; }
+    h1, h2 { color: #333; }
+    input { margin: 5px; padding: 5px; }
+    button { margin: 5px; padding: 7px 12px; cursor: pointer; }
+    #products button { width: 200px; text-align: left; }
+    .transaction { border: 1px solid #ccc; margin: 5px; padding: 10px; border-radius: 5px; }
+    .paid { background-color: #d4edda; }
+    .pending { background-color: #fff3cd; }
+    .failed { background-color: #f8d7da; }
+    #wompi-checkout:disabled { background: #ccc; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <h1>Mini Tienda</h1>
+
+  <!-- Cliente -->
+  <h2>Crear Cliente</h2>
+  <input id="customer-name" placeholder="Nombre completo">
+  <input id="customer-email" placeholder="Correo electrónico">
+  <button id="create-customer">Crear Cliente</button>
+
+  <!-- Entrega -->
+  <h2>Crear Entrega</h2>
+  <input id="delivery-address" placeholder="Dirección">
+  <input id="delivery-city" placeholder="Ciudad">
+  <button id="create-delivery">Crear Entrega</button>
+
+  <!-- Productos -->
+  <h2>Productos</h2>
+  <div id="products"></div>
+
+  <!-- Checkout -->
+  <h2>Pago con Wompi</h2>
+  <button id="wompi-checkout" disabled>Pagar con tarjeta</button>
+  <div id="wompi-result"></div>
+
+  <!-- Transacciones -->
+  <h2>Transacciones</h2>
+  <div id="transactions-list"></div>
+
+  <script src="https://checkout.wompi.co/widget.js"></script>
+  <script src="main.js"></script>
+  <button onclick="cargarProductos()">Ver productos</button>
+
+    <script>
+    function cargarProductos(){
+    fetch("http://localhost:3000/products")
+    .then(res=>res.json())
+    .then(data=>console.log(data))
+    }
+    </script>
+</body>
+</html>
